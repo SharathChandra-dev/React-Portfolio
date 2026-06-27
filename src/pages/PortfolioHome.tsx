@@ -278,6 +278,9 @@ function ScrollVideoBackground() {
     };
 
     video.addEventListener("loadedmetadata", queueUpdate);
+    video.play().catch(() => {
+      queueUpdate();
+    });
     window.addEventListener("scroll", queueUpdate, { passive: true });
     window.addEventListener("resize", queueUpdate);
     queueUpdate();
@@ -291,17 +294,20 @@ function ScrollVideoBackground() {
   }, []);
 
   return (
-    <div className="fixed inset-x-0 -top-[20%] bottom-0 z-0 overflow-hidden bg-[#010101]" aria-hidden="true">
+    <div className="fixed inset-0 z-0 overflow-hidden bg-[#010101] sm:-top-[20%] sm:bottom-0 sm:h-auto" aria-hidden="true">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(124,183,234,0.22),transparent_36%),linear-gradient(145deg,rgba(33,73,106,0.35),rgba(1,1,1,0.92)_62%)]" />
       <video
         ref={videoRef}
         src={VIDEO_URL}
+        autoPlay
+        loop
         muted
         playsInline
         preload="auto"
         crossOrigin="anonymous"
-        className="h-full w-full object-cover opacity-60"
+        className="relative h-full w-full object-cover object-center opacity-75 sm:opacity-60"
       />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_15%,rgba(44,92,136,0.25),transparent_35%),linear-gradient(to_top,rgba(1,1,1,0.96)_0%,rgba(1,1,1,0.35)_45%,rgba(1,1,1,0.78)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_15%,rgba(44,92,136,0.14),transparent_35%),linear-gradient(to_top,rgba(1,1,1,0.9)_0%,rgba(1,1,1,0.26)_45%,rgba(1,1,1,0.72)_100%)] sm:bg-[radial-gradient(circle_at_50%_15%,rgba(44,92,136,0.25),transparent_35%),linear-gradient(to_top,rgba(1,1,1,0.96)_0%,rgba(1,1,1,0.35)_45%,rgba(1,1,1,0.78)_100%)]" />
     </div>
   );
 }
@@ -610,7 +616,7 @@ function Hero() {
         <motion.img
           src="/profile/sharath-chandra.jpg"
           alt="Sharath Chandra"
-          className="mb-6 hidden h-24 w-24 rounded-full border border-white/20 object-cover object-top shadow-2xl shadow-black/60 sm:block sm:h-28 sm:w-28"
+          className="mb-4 h-20 w-20 rounded-full border border-white/20 object-cover object-top shadow-2xl shadow-black/60 sm:mb-6 sm:h-28 sm:w-28"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
