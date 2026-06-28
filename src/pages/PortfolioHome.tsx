@@ -610,14 +610,14 @@ function StackSignature() {
 
 function Hero() {
   return (
-    <section id="top" className="relative flex min-h-screen w-full flex-col">
+    <section id="top" className="relative flex min-h-[100svh] w-full flex-col overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-end px-4 pb-6 pt-20 text-center sm:px-6 sm:pb-24 sm:pt-0">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 pb-8 pt-24 text-center sm:px-6 sm:pb-20 sm:pt-28 lg:justify-end lg:pb-24">
         <motion.img
           src="/profile/sharath-chandra.jpg"
           alt="Sharath Chandra"
-          className="mb-4 h-20 w-20 rounded-full border border-white/20 object-cover object-top shadow-2xl shadow-black/60 sm:mb-6 sm:h-28 sm:w-28"
-          initial={{ opacity: 0, y: 24 }}
+          className="mb-6 h-20 w-20 shrink-0 rounded-full border border-white/20 object-cover object-top shadow-2xl shadow-black/60 sm:mb-8 sm:h-24 sm:w-24 lg:h-28 lg:w-28"
+          initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         />
